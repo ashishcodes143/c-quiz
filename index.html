@@ -26,8 +26,36 @@
       margin-top: 4px;
     }
 
+    #counter {
+      color: #929297;
+      font-size: 14px;
+      margin: 18px 0 8px;
+    }
+
+    /* Topic aur Level ke badges */
+    #badges {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      padding: 4px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+      border: 2px solid;
+    }
+
+    .topic  { color: #ffd629; border-color: #ffd629; }
+    .Easy   { color: #4fe28f; border-color: #4fe28f; }
+    .Medium { color: #ffd629; border-color: #ffd629; }
+    .Hard   { color: #ff3556; border-color: #ff3556; }
+
     #question {
       font-size: 24px;
+      margin: 14px 0;
     }
 
     pre {
@@ -35,9 +63,12 @@
       border: 1px solid #22212d;
       padding: 16px;
       border-radius: 12px;
-      font-size: 16px;
+      font-size: 15px;
       text-align: left;
       overflow-x: auto;
+      font-family: Consolas, "Courier New", monospace;
+      font-weight: bold;
+      line-height: 1.5;
     }
 
     #options button {
@@ -63,7 +94,7 @@
       line-height: 1.5;
     }
 
-    #nextBtn {
+    .bigBtn {
       padding: 10px 24px;
       font-size: 16px;
       font-weight: bold;
@@ -74,16 +105,27 @@
       cursor: pointer;
     }
 
-    .red {
-      color: #ff3556;
+    .red { color: #ff3556; }
+
+    /* Back / Next buttons */
+    #navRow {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .navBtn { flex: 1; }
+    #backBtn {
+      background-color: #121319;
+      color: #ffffff;
+      border: 1px solid #22212d;
+    }
+    .navBtn:disabled {
+      opacity: 0.35;
+      cursor: default;
     }
 
     /* Code ke colors (video jaise) */
-    pre {
-      font-family: Consolas, "Courier New", monospace;
-      font-weight: bold;
-      line-height: 1.5;
-    }
     .c-purple { color: #ae50fb; }
     .c-green  { color: #4fe28f; }
     .c-blue   { color: #39bcf4; }
@@ -94,64 +136,1383 @@
   <h1>Daily C Questions</h1>
   <p class="tagline">Think in C | ashishcodes143</p>
 
+  <p id="counter"></p>
+  <div id="badges"></div>
   <h3 id="question"></h3>
   <pre id="code"></pre>
   <div id="options"></div>
 
   <p id="result"></p>
-  <button id="nextBtn" onclick="nextQuestion()">Next ➜</button>
+  <div id="navRow">
+    <button id="backBtn" class="bigBtn navBtn" onclick="prevQuestion()">⬅ Back</button>
+    <button id="nextBtn" class="bigBtn navBtn" onclick="nextQuestion()">Next ➜</button>
+  </div>
+  <button id="restartBtn" class="bigBtn" onclick="restart()">Play again ↻</button>
   <p>Score: <span id="score">0</span></p>
 
   <script>
-    // Har question ka sirf "main ke andar wala" code likho.
-    // #include, int main() aur return 0; apne aap jud jayenge.
+    /*
+      NAYA QUESTION KAISE JODEIN:
+      Neeche questions list ke end mein ek naya { ... } block copy karke daalo.
+      - topic:   generic naam, jaise "Loops" (trick mat batao)
+      - level:   "Easy", "Medium" ya "Hard"
+      - heading: (optional) jaise "What is the error?"  — na likho to "What is the output?"
+      - code:    poora C program, ` ` (backtick) ke andar, bilkul video jaisa
+                 (code mein \n likhna ho to \\n likho)
+      - options: 4 options
+      - answer:  0 = A, 1 = B, 2 = C, 3 = D
+    */
     const questions = [
       {
-        code: "int i;\nfor (i = 0; i < 5; i++);\nprintf(\"%d\", i);",
-        options: ["0 1 2 3 4", "01234", "5", "Error"],
-        answer: 2,
-        explanation: "There is a semicolon after for, so the loop body is empty. The loop runs till i becomes 5, then printf prints 5."
-      },
-      {
-        code: "int a = 10, b = 3;\nprintf(\"%d\", a / b);",
-        options: ["3", "3.33", "3.0", "4"],
-        answer: 0,
-        explanation: "Both a and b are int, so this is integer division. The decimal part is removed, so 10 / 3 = 3."
-      },
-      {
-        code: "printf(\"%d\", (int)sizeof(char));",
-        options: ["2", "4", "Depends on compiler", "1"],
-        answer: 3,
-        explanation: "In C, sizeof(char) is always 1 byte. This is fixed by the C standard."
-      },
-      {
-        code: "char s[] = \"Hello\";\ns[0] = 'J';\nprintf(\"%s\", s);",
+        topic: "Strings",
+        level: "Easy",
+        code: `
+#include <stdio.h>
+
+int main() {
+    char s[] = "Hello";
+    s[0] = 'J';
+    printf("%s", s);
+    return 0;
+}
+`,
         options: ["Hello", "Jello", "Hjllo", "J"],
         answer: 1,
         explanation: "s is a char array, so we can change it. s[0] is the first letter, so 'H' becomes 'J' and the output is Jello."
+      },
+      {
+        topic: "Operators",
+        level: "Easy",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int x = 10 + 5 * 2 - 4 / 2;
+    printf("%d", x);
+    return 0;
+}
+`,
+        options: ["13", "28", "18", "16"],
+        answer: 2,
+        explanation: "* and / are done before + and -. So 5 * 2 = 10 and 4 / 2 = 2. Then 10 + 10 - 2 = 18."
+      },
+      {
+        topic: "If-Else",
+        level: "Easy",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int x = 7;
+    if (x > 20)
+        printf("Hello");
+    else
+        printf("World");
+    return 0;
+}
+`,
+        options: ["World", "Hello", "HelloWorld", "Compile Error"],
+        answer: 0,
+        explanation: "7 > 20 is false, so the else part runs and prints World."
+      },
+      {
+        topic: "Loops",
+        level: "Easy",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int n = 5, product = 1;
+    for (int i = 1; i < n; i++) {
+        product = product * i;
+    }
+    printf("%d", product);
+    return 0;
+}
+`,
+        options: ["120", "6", "24", "0"],
+        answer: 2,
+        explanation: "The condition is i < n, so i goes 1, 2, 3, 4 (not 5). Product = 1 * 2 * 3 * 4 = 24."
+      },
+      {
+        topic: "Loops",
+        level: "Easy",
+        heading: "How many times is Hello printed?",
+        code: `
+#include <stdio.h>
+
+int main() {
+    for (int i = 1; i <= 10; i = i + 3) {
+        printf("Hello\\n");
+    }
+    return 0;
+}
+`,
+        options: ["3 times", "4 times", "5 times", "10 times"],
+        answer: 1,
+        explanation: "i takes the values 1, 4, 7, 10. That is 4 values, so Hello is printed 4 times."
+      },
+      {
+        topic: "Loops",
+        level: "Easy",
+        heading: "How many times is Hello printed?",
+        code: `
+#include <stdio.h>
+
+int main() {
+    for (int i = 1; i <= 10; i = i + 2) {
+        printf("Hello\\n");
+    }
+    return 0;
+}
+`,
+        options: ["4 times", "5 times", "6 times", "10 times"],
+        answer: 1,
+        explanation: "i takes the values 1, 3, 5, 7, 9. That is 5 values, so Hello is printed 5 times."
+      },
+      {
+        topic: "Logical Operators",
+        level: "Easy",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int x = 5, y = 0;
+    printf("%d %d", !x, !y);
+    return 0;
+}
+`,
+        options: ["5 0", "0 1", "-5 1", "0 0"],
+        answer: 1,
+        explanation: "! turns any non-zero value into 0 and 0 into 1. !5 = 0 and !0 = 1."
+      },
+      {
+        topic: "Arrays",
+        level: "Easy",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int a[5] = {1, 2};
+    printf("%d", a[4]);
+    return 0;
+}
+`,
+        options: ["0", "2", "Garbage value", "Error"],
+        answer: 0,
+        explanation: "If an array is partly initialized, the remaining elements become 0. So a[2], a[3] and a[4] are all 0."
+      },
+      {
+        topic: "Loops",
+        level: "Easy",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int i;
+    for (i = 0; i < 5; i++);
+    printf("%d", i);
+    return 0;
+}
+`,
+        options: ["4", "5", "0", "Error"],
+        answer: 1,
+        explanation: "There is a semicolon after for, so the loop body is empty. The loop runs till i becomes 5, then printf prints 5."
+      },
+      {
+        topic: "Data Types",
+        level: "Easy",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int a = 7, b = 2;
+    float r = a / b;
+    printf("%.1f", r);
+    return 0;
+}
+`,
+        options: ["3.5", "3.0", "3", "4.0"],
+        answer: 1,
+        explanation: "a and b are int, so a / b is integer division = 3. Storing 3 in a float gives 3.0, and %.1f prints 3.0."
+      },
+      {
+        topic: "Loops",
+        level: "Easy",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int i = 5;
+    while (i--)
+        printf("%d ", i);
+    return 0;
+}
+`,
+        options: ["5 4 3 2 1", "4 3 2 1", "5 4 3 2 1 0", "4 3 2 1 0"],
+        answer: 3,
+        explanation: "i-- checks the old value, then decreases i. Checks 5 to 1 are true and print 4 3 2 1 0. When the check is 0, the loop stops."
+      },
+      {
+        topic: "Variables",
+        level: "Easy",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int Int = 4;
+    int INT = 6;
+    printf("%d", Int + INT);
+    return 0;
+}
+`,
+        options: ["6", "Compile Error", "10", "4"],
+        answer: 2,
+        explanation: "C is case-sensitive. Int and INT are two different variable names (and not keywords). 4 + 6 = 10."
+      },
+      {
+        topic: "Operators",
+        level: "Easy",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int a = 5;
+    printf("%d", a++ * 2);
+    return 0;
+}
+`,
+        options: ["12", "10", "11", "Error"],
+        answer: 1,
+        explanation: "a++ uses the old value 5 first, then increases a. So 5 * 2 = 10."
+      },
+      {
+        topic: "Data Types",
+        level: "Easy",
+        code: `
+#include <stdio.h>
+
+int main() {
+    char a = 'a';
+    char A = 'A';
+    printf("%d", a - A);
+    return 0;
+}
+`,
+        options: ["Error", "32", "0", "1"],
+        answer: 1,
+        explanation: "Characters are stored as ASCII numbers. 'a' = 97 and 'A' = 65, so 97 - 65 = 32."
+      },
+      {
+        topic: "Loops",
+        level: "Easy",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int i;
+    for (i = 0; i < 5; i++) {
+        if (i == 2) continue;
+        printf("%d", i);
+    }
+    return 0;
+}
+`,
+        options: ["01234", "013", "0134", "0124"],
+        answer: 2,
+        explanation: "continue skips the rest of the loop body for that round. So 2 is not printed, and the output is 0134."
+      },
+      {
+        topic: "Loops",
+        level: "Easy",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int i;
+    for (i = 0; i < 3; i++);
+    printf("%d", i);
+    return 0;
+}
+`,
+        options: ["3", "0", "2", "Error"],
+        answer: 0,
+        explanation: "There is a semicolon after for, so the loop body is empty. The loop runs till i becomes 3, then printf prints 3."
+      },
+      {
+        topic: "Logical Operators",
+        level: "Easy",
+        code: `
+#include <stdio.h>
+
+int main() {
+    printf("%d", 5 && 3);
+    return 0;
+}
+`,
+        options: ["5", "3", "1", "0"],
+        answer: 2,
+        explanation: "&& gives only 1 (true) or 0 (false). 5 and 3 are both non-zero, so the result is 1."
+      },
+      {
+        topic: "Data Types",
+        level: "Easy",
+        code: `
+#include <stdio.h>
+
+int main() {
+    char c = 'x';
+    printf("%c", c - 32);
+    return 0;
+}
+`,
+        options: ["x", "88", "X", "120"],
+        answer: 2,
+        explanation: "'x' is 120 in ASCII. 120 - 32 = 88, which is 'X'. %c prints it as a character: X."
+      },
+      {
+        topic: "Loops",
+        level: "Easy",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int i = 5;
+    do {
+        printf("%d", i);
+    } while (i < 5);
+    return 0;
+}
+`,
+        options: ["0", "55", "5", "56"],
+        answer: 2,
+        explanation: "A do-while loop always runs at least once. It prints 5, then 5 < 5 is false, so it stops."
+      },
+      {
+        topic: "Operators",
+        level: "Easy",
+        code: `
+#include <stdio.h>
+
+int main() {
+    printf("%d", 1 / 2 * 4);
+    return 0;
+}
+`,
+        options: ["2", "0", "0.5", "4"],
+        answer: 1,
+        explanation: "/ and * go left to right. 1 / 2 is integer division = 0, and 0 * 4 = 0."
+      },
+      {
+        topic: "Arrays",
+        level: "Easy",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int a[3] = {1};
+    printf("%d %d %d",
+           a[0], a[1], a[2]);
+    return 0;
+}
+`,
+        options: ["1 0 0", "1 1 1", "1 garbage garbage", "Error"],
+        answer: 0,
+        explanation: "Only a[0] is given (1). When an array is partly initialized, the remaining elements become 0."
+      },
+      {
+        topic: "Pointers",
+        level: "Easy",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int x = 5;
+    int *p = &x;
+    *p = 10;
+    printf("%d", x);
+    return 0;
+}
+`,
+        options: ["5", "10", "Address", "Error"],
+        answer: 1,
+        explanation: "p stores the address of x, so *p = 10 changes x itself. x becomes 10."
+      },
+      {
+        topic: "Loops",
+        level: "Easy",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int i = 1;
+    while (i <= 3)
+        printf("%d ", i);
+    return 0;
+}
+`,
+        options: ["1 2 3", "1 2", "Error", "1 1 1 1 ..."],
+        answer: 3,
+        explanation: "i is never increased inside the loop, so i <= 3 is always true. It keeps printing 1 forever (infinite loop)."
+      },
+      {
+        topic: "Operators",
+        level: "Easy",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int a = 5;
+    printf("%d", a++);
+    printf("%d", a);
+    return 0;
+}
+`,
+        options: ["55", "56", "65", "66"],
+        answer: 1,
+        explanation: "a++ prints the old value 5, then a becomes 6. The second printf prints 6. Output: 56."
+      },
+      {
+        topic: "Variables",
+        level: "Easy",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int a = 5;
+    int A = 10;
+    printf("%d", a);
+    return 0;
+}
+`,
+        options: ["5", "10", "Compile Error", "15"],
+        answer: 0,
+        explanation: "C is case-sensitive, so a and A are two different variables. printf prints a, which is 5."
+      },
+      {
+        topic: "Data Types",
+        level: "Easy",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int a = 5;
+    float b = 5.0;
+    if (a == b)
+        printf("Equal");
+    else
+        printf("Not Equal");
+    return 0;
+}
+`,
+        options: ["Equal", "Not Equal", "Compile Error", "Garbage Value"],
+        answer: 0,
+        explanation: "For the comparison, a is converted to float 5.0. 5.0 == 5.0 is true, so Equal is printed."
+      },
+      {
+        topic: "Data Types",
+        level: "Easy",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int a = 66;
+    char b = 'B';
+    if (a == b)
+        printf("C is Fun");
+    else
+        printf("C is Tricky");
+    return 0;
+}
+`,
+        options: ["C is Fun", "C is Tricky", "Compile Error", "Nothing is printed"],
+        answer: 0,
+        explanation: "'B' is stored as its ASCII value 66. a is also 66, so they are equal: C is Fun."
+      },
+      {
+        topic: "Input/Output",
+        level: "Easy",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int a;
+    scanf("%d", &a);
+    printf("%d", a);
+    return 0;
+}
+`,
+        options: ["Prints a number", "Compile Error", "Crashes", "Prints 0"],
+        answer: 0,
+        explanation: "scanf reads a number typed by the user and stores it in a. Then printf prints that same number."
+      },
+      {
+        topic: "If-Else",
+        level: "Easy",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int a = 5;
+    if (a = 10) {
+        printf("Yes");
+    } else {
+        printf("No");
+    }
+    return 0;
+}
+`,
+        options: ["Yes", "No", "Compile Error", "Undefined Behaviour"],
+        answer: 0,
+        explanation: "a = 10 is assignment, not comparison. a becomes 10, which is non-zero (true), so Yes is printed."
+      },
+      {
+        topic: "Logical Operators",
+        level: "Medium",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int a = 1, b = 5;
+    if (a++ || b++)
+        printf("Yes ");
+    printf("%d %d", a, b);
+    return 0;
+}
+`,
+        options: ["Yes 2 5", "Yes 2 6", "2 5", "Yes 1 5"],
+        answer: 0,
+        explanation: "|| stops as soon as the left side is true (short-circuit). a++ gives 1 (true), so b++ never runs. a becomes 2, b stays 5."
+      },
+      {
+        topic: "Pointers",
+        level: "Medium",
+        code: `
+#include <stdio.h>
+
+void swap(int *a, int *b) {
+    int t = *a;
+    *a = *b;
+    *b = t;
+}
+
+int main() {
+    int x = 5, y = 10;
+    swap(&x, &y);
+    printf("%d %d", x, y);
+    return 0;
+}
+`,
+        options: ["5 10", "10 5", "5 5", "10 10"],
+        answer: 1,
+        explanation: "We pass the addresses of x and y, so swap changes the real variables. x becomes 10 and y becomes 5."
+      },
+      {
+        topic: "Switch",
+        level: "Medium",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int x = 2;
+    switch (x) {
+        case 1: printf("One"); break;
+        case 2: printf("Two"); break;
+        case 1: printf("Uno"); break;
+    }
+    return 0;
+}
+`,
+        options: ["Two", "One", "Compile Error", "TwoUno"],
+        answer: 2,
+        explanation: "Two case labels cannot have the same value. case 1 is written twice, so the compiler gives a 'duplicate case value' error."
+      },
+      {
+        topic: "If-Else",
+        level: "Medium",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int x = 15;
+    if (x > 10)
+        printf("A");
+    else;
+        printf("B");
+    return 0;
+}
+`,
+        options: ["AB", "A", "B", "Compile Error"],
+        answer: 0,
+        explanation: "The semicolon after else makes it an empty statement. So printf(\"B\") is not part of else and always runs. x > 10 is true, so A prints, then B prints: AB."
+      },
+      {
+        topic: "Scope",
+        level: "Medium",
+        heading: "What is the error?",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int n = 5;
+    int product = 1;
+    for (int i = 1; i <= n; i++) {
+        product = product * i;
+    }
+    printf("%d %d", product, i);
+    return 0;
+}
+`,
+        options: ["i is out of scope", "product not initialized", "Missing semicolon", "No error"],
+        answer: 0,
+        explanation: "i is declared inside the for loop, so it exists only inside the loop. Using i in printf after the loop gives an error: 'i' undeclared."
+      },
+      {
+        topic: "Loops",
+        level: "Medium",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int x = 4, y = 0;
+    while (x >= 0) {
+        if (x == y)
+            break;
+        else
+            printf("%d %d ", x, y);
+        x--;
+        y++;
+    }
+    return 0;
+}
+`,
+        options: ["4 0 3 1 2 2", "4 0", "3 1", "4 0 3 1"],
+        answer: 3,
+        explanation: "Round 1: x=4, y=0, prints 4 0. Round 2: x=3, y=1, prints 3 1. Round 3: x=2, y=2, they are equal, so break. Output: 4 0 3 1."
+      },
+      {
+        topic: "Loops",
+        level: "Medium",
+        code: `
+#include <stdio.h>
+
+int j;
+
+int main() {
+    while (j <= 10) {
+        printf("%d ", j);
+        j = j + 1;
+    }
+    return 0;
+}
+`,
+        options: ["1 2 3 ... 10", "Garbage values", "Compile Error", "0 1 2 ... 10"],
+        answer: 3,
+        explanation: "j is a global variable, and global variables start at 0 automatically. So the loop prints 0 1 2 ... 10."
+      },
+      {
+        topic: "Loops",
+        level: "Medium",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int n = 1234, r = 0;
+    while (n > 0) {
+        r = r * 10 + n % 10;
+        n = n / 10;
+    }
+    printf("%d", r);
+    return 0;
+}
+`,
+        options: ["1234", "10", "4321", "4"],
+        answer: 2,
+        explanation: "n % 10 takes the last digit and n / 10 removes it. Each digit is added to r in reverse order, so 1234 becomes 4321."
+      },
+      {
+        topic: "Operators",
+        level: "Medium",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int a = 3, b = 4;
+    printf("%d", a+ ++b);
+    printf(" %d", a);
+    return 0;
+}
+`,
+        options: ["7 3", "8 3", "8 4", "Error"],
+        answer: 1,
+        explanation: "++b makes b = 5 first, so a + b = 3 + 5 = 8. a is not changed, so the second printf prints 3."
+      },
+      {
+        topic: "Operators",
+        level: "Medium",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int a = 5, b = 2;
+    printf("%d", a---b);
+    printf(" %d", a);
+    return 0;
+}
+`,
+        options: ["3 4", "2 4", "3 5", "Error"],
+        answer: 0,
+        explanation: "a---b is read as (a--) - b. a-- uses 5 first, so 5 - 2 = 3. After that a becomes 4."
+      },
+      {
+        topic: "Loops",
+        level: "Medium",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int i = 4;
+    while (i--)
+        printf("%d ", i);
+    return 0;
+}
+`,
+        options: ["4 3 2 1", "3 2 1", "4 3 2 1 0", "3 2 1 0"],
+        answer: 3,
+        explanation: "i-- checks the old value, then decreases i. Checks 4, 3, 2, 1 are true and print 3, 2, 1, 0. When the check is 0, the loop stops."
+      },
+      {
+        topic: "Loops",
+        level: "Medium",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int i = 3;
+    while (i--);
+    printf("%d", i);
+    return 0;
+}
+`,
+        options: ["0", "-1", "3", "Infinite loop"],
+        answer: 1,
+        explanation: "The loop is empty because of the semicolon. When the check sees 0 the loop stops, but i-- still runs once more, so i becomes -1."
+      },
+      {
+        topic: "Logical Operators",
+        level: "Medium",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int a = 0, b = 5;
+    if (a++ && b++) {
+        b = 100;
+    }
+    printf("%d %d", a, b);
+    return 0;
+}
+`,
+        options: ["0 5", "1 6", "1 5", "1 100"],
+        answer: 2,
+        explanation: "&& stops as soon as the left side is false (short-circuit). a++ gives 0 (false), so b++ and the if body never run. a becomes 1, b stays 5."
+      },
+      {
+        topic: "Functions",
+        level: "Medium",
+        code: `
+#include <stdio.h>
+void swap(int a, int b) {
+    int t = a; a = b; b = t;
+}
+int main() {
+    int x = 5, y = 10;
+    swap(x, y);
+    printf("%d %d", x, y);
+    return 0;
+}
+`,
+        options: ["10 5", "10 10", "5 10", "5 5"],
+        answer: 2,
+        explanation: "swap gets copies of x and y (call by value). It swaps only the copies, so x and y in main stay 5 and 10."
+      },
+      {
+        topic: "Pointers",
+        level: "Medium",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int a[] = {10, 20, 30};
+    int *p = a;
+    printf("%d %d", *p + 1, *(p + 1));
+    return 0;
+}
+`,
+        options: ["10 20", "11 30", "20 20", "11 20"],
+        answer: 3,
+        explanation: "*p + 1 means (value at p) + 1 = 10 + 1 = 11. *(p + 1) means the next element = 20."
+      },
+      {
+        topic: "Bitwise Operators",
+        level: "Medium",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int a = 6, b = 3;
+    printf("%d %d", a & b, a && b);
+    return 0;
+}
+`,
+        options: ["1 1", "2 2", "2 1", "3 1"],
+        answer: 2,
+        explanation: "& works bit by bit: 6 = 110, 3 = 011, so 6 & 3 = 010 = 2. && is logical: both are non-zero, so it gives 1."
+      },
+      {
+        topic: "If-Else",
+        level: "Medium",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int x = 5;
+    if (x = 0)
+        printf("Like ");
+    else
+        printf("Follow");
+    return 0;
+}
+`,
+        options: ["Follow", "Like", "Error", "Like Follow"],
+        answer: 0,
+        explanation: "x = 0 is assignment, not comparison. It sets x to 0, and 0 means false, so the else part prints Follow."
+      },
+      {
+        topic: "If-Else",
+        level: "Medium",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int x = 5;
+    if (x > 10);
+        printf("A");
+    else
+        printf("B");
+    return 0;
+}
+`,
+        options: ["B", "Compile Error", "A", "AB"],
+        answer: 1,
+        explanation: "The semicolon after if (x > 10) ends the if. printf(\"A\") is a separate statement, so the else has no matching if. This gives a compile error."
+      },
+      {
+        topic: "Strings",
+        level: "Medium",
+        code: `
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char s[] = "Hi";
+    printf("%d ", sizeof(s));
+    printf("%d", strlen(s));
+    return 0;
+}
+`,
+        options: ["2 3", "3 3", "2 2", "3 2"],
+        answer: 3,
+        explanation: "\"Hi\" is stored as H, i and '\\0'. sizeof counts all 3 bytes, but strlen counts only the letters before '\\0', which is 2."
+      },
+      {
+        topic: "Data Types",
+        level: "Medium",
+        code: `
+#include <stdio.h>
+
+int main() {
+    float f = 0.1;
+    if (f == 0.1)
+        printf("Equal");
+    else
+        printf("Not Equal");
+    return 0;
+}
+`,
+        options: ["Error", "Equal", "Not Equal", "0.1"],
+        answer: 2,
+        explanation: "0.1 cannot be stored exactly. f is a float (less precise) but 0.1 is a double (more precise), so their values are slightly different: Not Equal."
+      },
+      {
+        topic: "If-Else",
+        level: "Medium",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int x = 5;
+    if (x = 10)
+        printf("%d", x);
+    return 0;
+}
+`,
+        options: ["Error", "5", "0", "10"],
+        answer: 3,
+        explanation: "x = 10 is assignment, not comparison. x becomes 10, which is non-zero (true), so printf prints 10."
+      },
+      {
+        topic: "Scope",
+        level: "Medium",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int x = 10;
+    if (1) {
+        int x = 20;
+    }
+    printf("%d", x);
+    return 0;
+}
+`,
+        options: ["20", "30", "10", "Error"],
+        answer: 2,
+        explanation: "The inner int x = 20 is a new variable that exists only inside the { } block. The outer x is still 10."
+      },
+      {
+        topic: "Data Types",
+        level: "Medium",
+        code: `
+#include <stdio.h>
+
+int main() {
+    printf("%d", 010);
+    return 0;
+}
+`,
+        options: ["10", "8", "0", "Error"],
+        answer: 1,
+        explanation: "A number starting with 0 is octal (base 8). 010 in octal = 8 in decimal."
+      },
+      {
+        topic: "Operators",
+        level: "Medium",
+        code: `
+#include <stdio.h>
+
+int main() {
+    printf("%d", -7 / 2);
+    return 0;
+}
+`,
+        options: ["-3", "-4", "-3.5", "3"],
+        answer: 0,
+        explanation: "Integer division removes the decimal part (rounds towards zero). -7 / 2 = -3.5, which becomes -3."
+      },
+      {
+        topic: "Data Types",
+        level: "Medium",
+        code: `
+#include <stdio.h>
+
+int main() {
+    if (0.1 + 0.2 == 0.3)
+        printf("Equal");
+    else
+        printf("Not Equal");
+    return 0;
+}
+`,
+        options: ["Equal", "Not Equal", "Compile Error", "Nothing"],
+        answer: 1,
+        explanation: "Decimal numbers are not stored exactly. 0.1 + 0.2 becomes 0.30000000000000004, which is not exactly 0.3. So Not Equal."
+      },
+      {
+        topic: "Switch",
+        level: "Medium",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int n = 2;
+    switch (n) {
+        case 1: printf("One ");
+        case 2: printf("Two ");
+        case 3: printf("Three ");
+        default: printf("Done");
+    }
+    return 0;
+}
+`,
+        options: ["Two", "Two Three", "Two Three Done", "Done"],
+        answer: 2,
+        explanation: "There is no break, so after case 2 matches, all the cases below also run (fall-through). Output: Two Three Done."
+      },
+      {
+        topic: "If-Else",
+        level: "Medium",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int x = 5;
+    if (x > 10);
+        printf("Hello");
+    return 0;
+}
+`,
+        options: ["Nothing is printed", "Hello", "Compile Error", "Garbage Value"],
+        answer: 1,
+        explanation: "The semicolon after if (x > 10) ends the if with an empty statement. printf(\"Hello\") is separate and always runs."
+      },
+      {
+        topic: "Storage Classes",
+        level: "Medium",
+        code: `
+#include <stdio.h>
+
+void counter() {
+    static int count = 0;
+    count++;
+    printf("%d ", count);
+}
+
+int main() {
+    counter(); counter(); counter();
+    return 0;
+}
+`,
+        options: ["1 1 1", "0 1 2", "1 2 3", "Compile Error"],
+        answer: 2,
+        explanation: "A static variable keeps its value between function calls and is set to 0 only once. So count goes 1, 2, 3."
+      },
+      {
+        topic: "Macros",
+        level: "Hard",
+        code: `
+#include <stdio.h>
+#define MAX(a,b) ((a)>(b)?(a):(b))
+
+int main() {
+    int i = 5, j = 3;
+    int m = MAX(i++, j++);
+    printf("%d %d %d", m, i, j);
+    return 0;
+}
+`,
+        options: ["5 6 4", "6 6 4", "6 7 4", "7 7 4"],
+        answer: 2,
+        explanation: "MAX(i++, j++) becomes ((i++)>(j++)?(i++):(j++)). 5 > 3 is true, so i becomes 6 and j becomes 4. Then i++ runs again: m gets 6 and i becomes 7. Output: 6 7 4."
+      },
+      {
+        topic: "Loops",
+        level: "Hard",
+        code: `
+#include <stdio.h>
+
+int main() {
+    unsigned int i;
+    for (i = 3; i >= 0; i--) {
+        printf("%u ", i);
+    }
+    return 0;
+}
+`,
+        options: ["Infinite loop", "3 2 1 0", "3 2 1", "Compile Error"],
+        answer: 0,
+        explanation: "An unsigned int can never be negative, so i >= 0 is always true. After 0, i-- wraps around to a huge number (4294967295), so the loop never ends."
+      },
+      {
+        topic: "Data Types",
+        level: "Hard",
+        code: `
+#include <stdio.h>
+
+int main() {
+    if (sizeof(int) > -1)
+        printf("Yes");
+    else
+        printf("No");
+    return 0;
+}
+`,
+        options: ["Yes", "Compile Error", "No", "Nothing is printed"],
+        answer: 2,
+        explanation: "sizeof gives an unsigned value. When -1 is compared with it, -1 is converted to unsigned and becomes a huge number. 4 > huge number is false, so No is printed."
+      },
+      {
+        topic: "Operators",
+        level: "Hard",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int x = 4, y, z;
+    y = --x;
+    z = x-- + y;
+    y = z-- - x;
+    printf("%d %d %d", x, y, z);
+    return 0;
+}
+`,
+        options: ["3 4 5", "2 4 5", "2 4 6", "2 3 6"],
+        answer: 1,
+        explanation: "y = --x: x=3, y=3. z = x-- + y: z = 3 + 3 = 6, then x=2. y = z-- - x: y = 6 - 2 = 4, then z=5. Output: 2 4 5."
+      },
+      {
+        topic: "Bitwise Operators",
+        level: "Hard",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int n = 13, c = 0;
+    while (n) {
+        n = n & (n - 1);
+        c++;
+    }
+    printf("%d", c);
+    return 0;
+}
+`,
+        options: ["2", "3", "4", "13"],
+        answer: 1,
+        explanation: "n & (n - 1) removes the lowest 1-bit each time. 13 in binary is 1101, which has three 1s, so the loop runs 3 times."
+      },
+      {
+        topic: "Pointers",
+        level: "Hard",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int a[4] = {10, 20, 30, 40};
+    int n = *(&a + 1) - a;
+    printf("%d", n);
+    return 0;
+}
+`,
+        options: ["1", "3", "4", "16"],
+        answer: 2,
+        explanation: "&a is the address of the whole array, so &a + 1 jumps to just after the last element. Subtracting a gives the number of elements: 4."
+      },
+      {
+        topic: "Recursion",
+        level: "Hard",
+        code: `
+#include <stdio.h>
+void f(int n) {
+    if (n == 0) return;
+    printf("%d ", n);
+    f(n - 1);
+    printf("%d ", n);
+}
+int main() {
+    f(3);
+    return 0;
+}
+`,
+        options: ["3 2 1", "1 2 3 3 2 1", "3 2 1 1 2 3", "3 2 1 0 1 2 3"],
+        answer: 2,
+        explanation: "Each call prints n before and after the recursive call. Going down prints 3 2 1, coming back prints 1 2 3. Output: 3 2 1 1 2 3."
+      },
+      {
+        topic: "Operators",
+        level: "Hard",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int a = 5, b = 10;
+    int x = (a++, b++, a + b);
+    printf("%d", x);
+    return 0;
+}
+`,
+        options: ["17", "16", "15", "11"],
+        answer: 0,
+        explanation: "The comma operator runs each part left to right and gives the last value. After a++ and b++, a = 6 and b = 11, so x = 17."
+      },
+      {
+        topic: "Operators",
+        level: "Hard",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int a = 3, b = 4;
+    printf("%d", a+++b);
+    printf(" %d", a);
+    return 0;
+}
+`,
+        options: ["7 4", "8 4", "7 3", "Error"],
+        answer: 0,
+        explanation: "a+++b is read as (a++) + b. a++ uses 3 first, so 3 + 4 = 7. After that a becomes 4."
+      },
+      {
+        topic: "If-Else",
+        level: "Hard",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int a = 0, b = 1;
+    if (a)
+        if (b) printf("1");
+    else printf("2");
+    printf("3");
+    return 0;
+}
+`,
+        options: ["1", "2", "23", "3"],
+        answer: 3,
+        explanation: "else always belongs to the nearest if, which is if (b), not if (a). a is 0, so the whole inner part is skipped. Only 3 is printed."
+      },
+      {
+        topic: "Data Types",
+        level: "Hard",
+        code: `
+#include <stdio.h>
+
+int main() {
+    printf("%d", sizeof('A'));
+    return 0;
+}
+`,
+        options: ["2", "4", "1", "8"],
+        answer: 1,
+        explanation: "In C, a character constant like 'A' has type int, so sizeof('A') is the size of int, which is 4 on GCC. (In C++ it would be 1.)"
+      },
+      {
+        topic: "Data Types",
+        level: "Hard",
+        code: `
+#include <stdio.h>
+
+int main() {
+    char c = 127;
+    c++;
+    printf("%d", c);
+    return 0;
+}
+`,
+        options: ["128", "-128", "0", "127"],
+        answer: 1,
+        explanation: "On most compilers (GCC), char is signed with range -128 to 127. So 127 + 1 wraps around to -128."
+      },
+      {
+        topic: "Operators",
+        level: "Hard",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int x = (1, 2, 3);
+    printf("%d", x);
+    return 0;
+}
+`,
+        options: ["6", "3", "1", "2"],
+        answer: 1,
+        explanation: "The comma operator evaluates left to right and gives the last value. So x = 3."
+      },
+      {
+        topic: "Operators",
+        level: "Hard",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int x = 10;
+    if (x > 5 > 3)
+        printf("Yes");
+    else
+        printf("No");
+    return 0;
+}
+`,
+        options: ["Yes", "No", "Error", "Nothing"],
+        answer: 1,
+        explanation: "It is read as (x > 5) > 3. x > 5 is true, which is 1. Then 1 > 3 is false, so No is printed."
+      },
+      {
+        topic: "Functions",
+        level: "Hard",
+        code: `
+#include <stdio.h>
+
+int main() {
+    printf("%d", printf("Hi"));
+    return 0;
+}
+`,
+        options: ["Hi", "2", "Hi2", "2Hi"],
+        answer: 2,
+        explanation: "The inner printf runs first and prints Hi. printf returns the number of characters it printed, which is 2. The outer printf prints 2. Output: Hi2."
+      },
+      {
+        topic: "Operators",
+        level: "Hard",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int i = 5;
+    printf("%d %d %d", i++, i++, i++);
+    return 0;
+}
+`,
+        options: ["5 6 7", "7 6 5", "5 5 5", "Undefined Behaviour"],
+        answer: 3,
+        explanation: "i is changed three times in the same statement without a sequence point. The C standard says this is undefined behaviour, so different compilers can print different results."
+      },
+      {
+        topic: "Operators",
+        level: "Hard",
+        code: `
+#include <stdio.h>
+
+int main() {
+    int x = 5;
+    int y = x++ + ++x;
+    printf("%d", y);
+    return 0;
+}
+`,
+        options: ["10", "11", "12", "Undefined Behaviour"],
+        answer: 3,
+        explanation: "x is changed twice in one expression without a sequence point. The C standard says this is undefined behaviour, so the result can differ between compilers."
+      },
+      {
+        topic: "Macros",
+        level: "Hard",
+        code: `
+#include <stdio.h>
+#define SQUARE(x) x * x
+
+int main() {
+    printf("%d", SQUARE(2 + 3));
+    return 0;
+}
+`,
+        options: ["25", "10", "11", "13"],
+        answer: 2,
+        explanation: "A macro just replaces text. SQUARE(2 + 3) becomes 2 + 3 * 2 + 3 = 2 + 6 + 3 = 11. To get 25, write #define SQUARE(x) ((x) * (x))."
       }
     ];
 
-    // main ke andar ka code leke poora program banata hai
-    function fullProgram(body) {
-      const lines = body.split("\n");
-      let inner = "";
-      for (let i = 0; i < lines.length; i++) {
-        inner += "    " + lines[i] + "\n";
-      }
-      return "#include <stdio.h>\n\nint main() {\n" + inner + "    return 0;\n}";
-    }
-
     // Code ko video jaise colors deta hai
     function highlight(code) {
-      const pattern = /(#\s*include)|(<[\w.]+>)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|\b(int|char|float|double|void|return|for|while|do|if|else|sizeof|long|short|unsigned|signed|const|static|struct|break|continue|switch|case|default)\b|\b([A-Za-z_]\w*)(?=\s*\()|\b(\d+(?:\.\d+)?)\b/g;
+      const pattern = /(#\s*(?:include|define))|(<[\w.]+>)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|\b(int|char|float|double|void|return|for|while|do|if|else|sizeof|long|short|unsigned|signed|const|static|struct|break|continue|switch|case|default)\b|\b([A-Za-z_]\w*)(?=\s*\()|\b(\d+(?:\.\d+)?)\b/g;
       let html = "";
       let last = 0;
       let m;
       while ((m = pattern.exec(code)) !== null) {
         html += escapeHtml(code.slice(last, m.index));
         let cls = "";
-        if (m[1]) cls = "c-purple";       // #include
+        if (m[1]) cls = "c-purple";       // #include, #define
         else if (m[2]) cls = "c-green";   // <stdio.h>
         else if (m[3]) cls = "c-green";   // "strings" aur 'c'
         else if (m[4]) cls = "c-blue";    // int, char, return...
@@ -168,66 +1529,130 @@
       return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
 
+    // Heading ka last word red karta hai: "What is the output?" -> output? red
+    function headingHtml(text) {
+      const words = text.split(" ");
+      const lastWord = words.pop();
+      return escapeHtml(words.join(" ")) + " <span class='red'>" + escapeHtml(lastWord) + "</span>";
+    }
+
     const letters = ["A", "B", "C", "D"];
     let current = 0;
-    let score = 0;
-    let answered = false;
+    // Har question pe user ne kya chuna, yaad rakhte hain (null = abhi answer nahi diya)
+    let userAnswers = new Array(questions.length).fill(null);
+
+    function getScore() {
+      let s = 0;
+      for (let i = 0; i < questions.length; i++) {
+        if (userAnswers[i] === questions[i].answer) s++;
+      }
+      return s;
+    }
 
     function showQuestion() {
       const q = questions[current];
+
+      document.getElementById("counter").innerText =
+        "Question " + (current + 1) + " of " + questions.length;
+      document.getElementById("badges").innerHTML =
+        "<span class='badge topic'>" + q.topic + "</span>" +
+        "<span class='badge " + q.level + "'>" + q.level + "</span>";
       document.getElementById("question").innerHTML =
-        "Q" + (current + 1) + ". What is the <span class='red'>output?</span>";
-      document.getElementById("code").innerHTML = highlight(fullProgram(q.code));
+        headingHtml(q.heading || "What is the output?");
+      document.getElementById("code").style.display = "block";
+      document.getElementById("code").innerHTML = highlight(q.code.trim());
 
       const box = document.getElementById("options");
       box.innerHTML = "";
       for (let i = 0; i < q.options.length; i++) {
         const btn = document.createElement("button");
-        btn.innerHTML = "<span class='red'>" + letters[i] + "</span> &nbsp; " + q.options[i];
-        btn.onclick = function () { check(btn, i); };
+        btn.innerHTML = "<span class='red'>" + letters[i] + "</span> &nbsp; " + escapeHtml(q.options[i]);
+        btn.onclick = function () { check(i); };
         box.appendChild(btn);
       }
-
       document.getElementById("result").innerText = "";
-      document.getElementById("nextBtn").style.display = "none";
-      answered = false;
+
+      // Pehle answer diya tha to wahi dikhao
+      if (userAnswers[current] !== null) {
+        showAnswer(userAnswers[current]);
+      }
+
+      document.getElementById("navRow").style.display = "flex";
+      document.getElementById("backBtn").disabled = (current === 0);
+      document.getElementById("nextBtn").innerText =
+        (current === questions.length - 1) ? "Finish 🏁" : "Next ➜";
+      document.getElementById("restartBtn").style.display = "none";
+      document.getElementById("score").innerText = getScore();
     }
 
-    function check(btn, i) {
-      if (answered) return;
-      answered = true;
+    function check(i) {
+      if (userAnswers[current] !== null) return;   // ek question pe ek hi baar answer
+      userAnswers[current] = i;
+      showAnswer(i);
+      document.getElementById("score").innerText = getScore();
+    }
+
+    // Chune hue option ko green/red karke explanation dikhata hai
+    function showAnswer(i) {
       const q = questions[current];
       const box = document.getElementById("options");
+      const btn = box.children[i];
+      const right = box.children[q.answer];
 
       btn.querySelector("span").style.color = "#ffffff";
-      box.children[q.answer].querySelector("span").style.color = "#ffffff";
+      right.querySelector("span").style.color = "#ffffff";
 
       if (i === q.answer) {
         btn.style.backgroundColor = "#1f8f4e";
         document.getElementById("result").innerText = "Correct! 🎉 " + q.explanation;
-        score++;
-        document.getElementById("score").innerText = score;
       } else {
         btn.style.backgroundColor = "#ff3556";
-        box.children[q.answer].style.backgroundColor = "#1f8f4e";
+        right.style.backgroundColor = "#1f8f4e";
         document.getElementById("result").innerText =
           "Wrong! Correct answer is " + letters[q.answer] + ". " + q.explanation;
       }
-      document.getElementById("nextBtn").style.display = "inline";
     }
 
     function nextQuestion() {
-      current++;
-      if (current < questions.length) {
+      if (current < questions.length - 1) {
+        current++;
         showQuestion();
+        window.scrollTo(0, 0);
       } else {
-        document.getElementById("question").innerText = "Quiz finished! 🎉";
-        document.getElementById("code").style.display = "none";
-        document.getElementById("options").innerHTML = "";
-        document.getElementById("result").innerText =
-          "Your score: " + score + " / " + questions.length;
-        document.getElementById("nextBtn").style.display = "none";
+        finishQuiz();
       }
+    }
+
+    function prevQuestion() {
+      if (current > 0) {
+        current--;
+        showQuestion();
+        window.scrollTo(0, 0);
+      }
+    }
+
+    function finishQuiz() {
+      let attempted = 0;
+      for (let i = 0; i < questions.length; i++) {
+        if (userAnswers[i] !== null) attempted++;
+      }
+      document.getElementById("counter").innerText = "";
+      document.getElementById("badges").innerHTML = "";
+      document.getElementById("question").innerText = "Quiz finished! 🎉";
+      document.getElementById("code").style.display = "none";
+      document.getElementById("options").innerHTML = "";
+      document.getElementById("result").innerText =
+        "Your score: " + getScore() + " / " + questions.length +
+        "  (attempted " + attempted + ")";
+      document.getElementById("navRow").style.display = "none";
+      document.getElementById("restartBtn").style.display = "inline";
+      window.scrollTo(0, 0);
+    }
+
+    function restart() {
+      current = 0;
+      userAnswers = new Array(questions.length).fill(null);
+      showQuestion();
     }
 
     showQuestion();
