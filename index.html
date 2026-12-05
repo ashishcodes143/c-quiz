@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Daily C Questions</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #05050a;
+      color: #ffffff;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 16px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #ffd629;
+      margin-bottom: 4px;
+      display: inline-block;
+      border-bottom: 3px solid #ffd629;
+    }
+
+    .tagline {
+      color: #929297;
+      margin-top: 4px;
+    }
+
+    #question {
+      font-size: 24px;
+    }
+
+    pre {
+      background-color: #0a121e;
+      border: 1px solid #22212d;
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 16px;
+      text-align: left;
+      overflow-x: auto;
+    }
+
+    #options button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 14px;
+      font-size: 17px;
+      font-weight: bold;
+      text-align: left;
+      border: 1px solid #22212d;
+      border-radius: 10px;
+      background-color: #121319;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    #options button:hover {
+      border-color: #ffd629;
+    }
+
+    #result {
+      line-height: 1.5;
+    }
+
+    #nextBtn {
+      padding: 10px 24px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      background-color: #ffd629;
+      color: #05050a;
+      cursor: pointer;
+    }
+
+    .red {
+      color: #ff3556;
+    }
+  </style>
+</head>
+<body>
+  <h1>Daily C Questions</h1>
+  <p class="tagline">Think in C | ashishcodes143</p>
+
+  <h3 id="question"></h3>
+  <pre id="code"></pre>
+  <div id="options"></div>
+
+  <p id="result"></p>
+  <button id="nextBtn" onclick="nextQuestion()">Next ➜</button>
+  <p>Score: <span id="score">0</span></p>
+
+  <script>
+    const questions = [
+      {
+        code: "int i;\nfor (i = 0; i < 5; i++);\nprintf(\"%d\", i);",
+        options: ["0 1 2 3 4", "01234", "5", "Error"],
+        answer: 2,
+        explanation: "There is a semicolon after for, so the loop body is empty. The loop runs till i becomes 5, then printf prints 5."
+      },
+      {
+        code: "int a = 10, b = 3;\nprintf(\"%d\", a / b);",
+        options: ["3", "3.33", "3.0", "4"],
+        answer: 0,
+        explanation: "Both a and b are int, so this is integer division. The decimal part is removed, so 10 / 3 = 3."
+      },
+      {
+        code: "printf(\"%d\", (int)sizeof(char));",
+        options: ["2", "4", "Depends on compiler", "1"],
+        answer: 3,
+        explanation: "In C, sizeof(char) is always 1 byte. This is fixed by the C standard."
+      },
+      {
+        code: "char s[] = \"Hello\";\ns[0] = 'J';\nprintf(\"%s\", s);",
+        options: ["Hello", "Jello", "Hjllo", "J"],
+        answer: 1,
+        explanation: "s is a char array, so we can change it. s[0] is the first letter, so 'H' becomes 'J' and the output is Jello."
+      }
+    ];
+
+    const letters = ["A", "B", "C", "D"];
+    let current = 0;
+    let score = 0;
+    let answered = false;
+
+    function showQuestion() {
+      const q = questions[current];
+      document.getElementById("question").innerHTML =
+        "Q" + (current + 1) + ". What is the <span class='red'>output?</span>";
+      document.getElementById("code").textContent = q.code;
+
+      const box = document.getElementById("options");
+      box.innerHTML = "";
+      for (let i = 0; i < q.options.length; i++) {
+        const btn = document.createElement("button");
+        btn.innerHTML = "<span class='red'>" + letters[i] + "</span> &nbsp; " + q.options[i];
+        btn.onclick = function () { check(btn, i); };
+        box.appendChild(btn);
+      }
+
+      document.getElementById("result").innerText = "";
+      document.getElementById("nextBtn").style.display = "none";
+      answered = false;
+    }
+
+    function check(btn, i) {
+      if (answered) return;
+      answered = true;
+      const q = questions[current];
+      const box = document.getElementById("options");
+
+      btn.querySelector("span").style.color = "#ffffff";
+      box.children[q.answer].querySelector("span").style.color = "#ffffff";
+
+      if (i === q.answer) {
+        btn.style.backgroundColor = "#1f8f4e";
+        document.getElementById("result").innerText = "Correct! 🎉 " + q.explanation;
+        score++;
+        document.getElementById("score").innerText = score;
+      } else {
+        btn.style.backgroundColor = "#ff3556";
+        box.children[q.answer].style.backgroundColor = "#1f8f4e";
+        document.getElementById("result").innerText =
+          "Wrong! Correct answer is " + letters[q.answer] + ". " + q.explanation;
+      }
+      document.getElementById("nextBtn").style.display = "inline";
+    }
+
+    function nextQuestion() {
+      current++;
+      if (current < questions.length) {
+        showQuestion();
+      } else {
+        document.getElementById("question").innerText = "Quiz finished! 🎉";
+        document.getElementById("code").style.display = "none";
+        document.getElementById("options").innerHTML = "";
+        document.getElementById("result").innerText =
+          "Your score: " + score + " / " + questions.length;
+        document.getElementById("nextBtn").style.display = "none";
+      }
+    }
+
+    showQuestion();
+  </script>
+</body>
+</html>
