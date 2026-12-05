@@ -77,6 +77,17 @@
     .red {
       color: #ff3556;
     }
+
+    /* Code ke colors (video jaise) */
+    pre {
+      font-family: Consolas, "Courier New", monospace;
+      font-weight: bold;
+      line-height: 1.5;
+    }
+    .c-purple { color: #ae50fb; }
+    .c-green  { color: #4fe28f; }
+    .c-blue   { color: #39bcf4; }
+    .c-yellow { color: #fad733; }
   </style>
 </head>
 <body>
@@ -92,6 +103,8 @@
   <p>Score: <span id="score">0</span></p>
 
   <script>
+    // Har question ka sirf "main ke andar wala" code likho.
+    // #include, int main() aur return 0; apne aap jud jayenge.
     const questions = [
       {
         code: "int i;\nfor (i = 0; i < 5; i++);\nprintf(\"%d\", i);",
@@ -119,6 +132,42 @@
       }
     ];
 
+    // main ke andar ka code leke poora program banata hai
+    function fullProgram(body) {
+      const lines = body.split("\n");
+      let inner = "";
+      for (let i = 0; i < lines.length; i++) {
+        inner += "    " + lines[i] + "\n";
+      }
+      return "#include <stdio.h>\n\nint main() {\n" + inner + "    return 0;\n}";
+    }
+
+    // Code ko video jaise colors deta hai
+    function highlight(code) {
+      const pattern = /(#\s*include)|(<[\w.]+>)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|\b(int|char|float|double|void|return|for|while|do|if|else|sizeof|long|short|unsigned|signed|const|static|struct|break|continue|switch|case|default)\b|\b([A-Za-z_]\w*)(?=\s*\()|\b(\d+(?:\.\d+)?)\b/g;
+      let html = "";
+      let last = 0;
+      let m;
+      while ((m = pattern.exec(code)) !== null) {
+        html += escapeHtml(code.slice(last, m.index));
+        let cls = "";
+        if (m[1]) cls = "c-purple";       // #include
+        else if (m[2]) cls = "c-green";   // <stdio.h>
+        else if (m[3]) cls = "c-green";   // "strings" aur 'c'
+        else if (m[4]) cls = "c-blue";    // int, char, return...
+        else if (m[5]) cls = "c-yellow";  // main, printf...
+        else if (m[6]) cls = "c-purple";  // numbers
+        html += "<span class='" + cls + "'>" + escapeHtml(m[0]) + "</span>";
+        last = pattern.lastIndex;
+      }
+      html += escapeHtml(code.slice(last));
+      return html;
+    }
+
+    function escapeHtml(text) {
+      return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
     const letters = ["A", "B", "C", "D"];
     let current = 0;
     let score = 0;
@@ -128,7 +177,7 @@
       const q = questions[current];
       document.getElementById("question").innerHTML =
         "Q" + (current + 1) + ". What is the <span class='red'>output?</span>";
-      document.getElementById("code").textContent = q.code;
+      document.getElementById("code").innerHTML = highlight(fullProgram(q.code));
 
       const box = document.getElementById("options");
       box.innerHTML = "";
