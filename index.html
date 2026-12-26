@@ -8,6 +8,10 @@
   <meta property="og:title" content="Daily C Questions">
   <meta property="og:description" content="Practice C output questions with answers and explanations.">
   <meta property="og:url" content="https://ashishcodes143.github.io/c-quiz/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://ashishcodes143.github.io/c-quiz/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305050a'/%3E%3Ctext x='16' y='24' font-family='Arial' font-size='23' font-weight='bold' text-anchor='middle' fill='%23ffd629'%3EC%3C/text%3E%3C/svg%3E">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
     body {
@@ -31,6 +35,8 @@
       color: #929297;
       margin-top: 4px;
     }
+
+    .tagline a { color: #39bcf4; }
 
     /* Topic / Level filter */
     #filters {
@@ -119,7 +125,9 @@
       cursor: pointer;
     }
 
-    #options button:hover {
+    #options button:disabled { cursor: default; }
+
+    #options button:not(:disabled):hover {
       border-color: #ffd629;
     }
 
@@ -181,7 +189,7 @@
 </head>
 <body>
   <h1>Daily C Questions</h1>
-  <p class="tagline">Think in C | ashishcodes143</p>
+  <p class="tagline">Think in C | <a href="https://www.instagram.com/ashishcodes143/" target="_blank" rel="noopener">@ashishcodes143 on Instagram</a></p>
 
   <div id="filters">
     <select id="topicSel" onchange="applyFilter()">
@@ -206,7 +214,8 @@
     <button id="backBtn" class="bigBtn navBtn" onclick="prevQuestion()">⬅ Back</button>
     <button id="nextBtn" class="bigBtn navBtn" onclick="nextQuestion()">Next ➜</button>
   </div>
-  <button id="restartBtn" class="bigBtn" onclick="restart()">Play again ↻</button>
+  <button id="reviewBtn" class="bigBtn" onclick="reviewAnswers()" style="display:none">Review answers</button>
+  <button id="restartBtn" class="bigBtn" onclick="restart()" style="display:none">Play again ↻</button>
   <p id="scoreLine">Score: <b id="score">0</b> &nbsp;|&nbsp; Attempted: <b id="attempted">0</b> / <b id="total">0</b></p>
   <button id="resetBtn" class="bigBtn" onclick="resetProgress()">Reset answers ↻</button>
 
@@ -1342,7 +1351,7 @@ int main() {
       },
       {
         topic: "Bitwise Operators",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -1379,7 +1388,7 @@ int main() {
       },
       {
         topic: "Recursion",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 void f(int n) {
@@ -1399,7 +1408,7 @@ int main() {
       },
       {
         topic: "Operators",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -1433,7 +1442,7 @@ int main() {
       },
       {
         topic: "If-Else",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -1457,7 +1466,7 @@ int main() {
 #include <stdio.h>
 
 int main() {
-    printf("%d", sizeof('A'));
+    printf("%d", (int)sizeof('A'));
     return 0;
 }
 `,
@@ -1484,7 +1493,7 @@ int main() {
       },
       {
         topic: "Operators",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -1519,7 +1528,7 @@ int main() {
       },
       {
         topic: "Functions",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -1567,7 +1576,7 @@ int main() {
       },
       {
         topic: "Macros",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 #define SQUARE(x) x * x
@@ -1583,7 +1592,7 @@ int main() {
       },
       {
         topic: "Loops",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -1605,7 +1614,7 @@ int main() {
       },
       {
         topic: "Strings",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -1624,7 +1633,7 @@ int main() {
       },
       {
         topic: "Data Types",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -1641,7 +1650,7 @@ int main() {
       },
       {
         topic: "Data Types",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -1658,7 +1667,7 @@ int main() {
       },
       {
         topic: "Pointers",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -1678,7 +1687,7 @@ int main() {
       },
       {
         topic: "Pointers",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -1698,7 +1707,7 @@ int main() {
       },
       {
         topic: "Operators",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -1716,7 +1725,7 @@ int main() {
       },
       {
         topic: "Functions",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -1757,7 +1766,7 @@ int main() {
       },
       {
         topic: "Pointers",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -1775,7 +1784,7 @@ int main() {
       },
       {
         topic: "Arrays",
-        level: "Hard",
+        level: "Easy",
         code: `
 #include <stdio.h>
 
@@ -1792,7 +1801,7 @@ int main() {
       },
       {
         topic: "Loops",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -1814,7 +1823,7 @@ int main() {
       },
       {
         topic: "Data Types",
-        level: "Hard",
+        level: "Easy",
         code: `
 #include <stdio.h>
 
@@ -1830,7 +1839,7 @@ int main() {
       },
       {
         topic: "If-Else",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -1848,7 +1857,7 @@ int main() {
       },
       {
         topic: "Loops",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -1886,7 +1895,7 @@ int main() {
       },
       {
         topic: "Strings",
-        level: "Hard",
+        level: "Easy",
         code: `
 #include <stdio.h>
 
@@ -1906,7 +1915,7 @@ int main() {
       },
       {
         topic: "Data Types",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -1924,7 +1933,7 @@ int main() {
       },
       {
         topic: "Operators",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -1941,7 +1950,7 @@ int main() {
       },
       {
         topic: "Loops",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -1961,7 +1970,7 @@ int main() {
       },
       {
         topic: "Operators",
-        level: "Hard",
+        level: "Easy",
         code: `
 #include <stdio.h>
 
@@ -1977,7 +1986,7 @@ int main() {
       },
       {
         topic: "If-Else",
-        level: "Hard",
+        level: "Easy",
         code: `
 #include <stdio.h>
 
@@ -1997,7 +2006,7 @@ int main() {
       },
       {
         topic: "Loops",
-        level: "Hard",
+        level: "Easy",
         code: `
 #include <stdio.h>
 
@@ -2016,7 +2025,7 @@ int main() {
       },
       {
         topic: "Strings",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -2036,7 +2045,7 @@ int main() {
       },
       {
         topic: "Functions",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -2074,7 +2083,7 @@ int main() {
       },
       {
         topic: "If-Else",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -2095,7 +2104,7 @@ int main() {
       },
       {
         topic: "Functions",
-        level: "Hard",
+        level: "Easy",
         code: `
 #include <stdio.h>
 
@@ -2115,7 +2124,7 @@ int main() {
       },
       {
         topic: "If-Else",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -2134,7 +2143,7 @@ int main() {
       },
       {
         topic: "Functions",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -2155,7 +2164,7 @@ int main() {
       },
       {
         topic: "Pointers",
-        level: "Hard",
+        level: "Easy",
         code: `
 #include <stdio.h>
 
@@ -2175,7 +2184,7 @@ int main() {
       },
       {
         topic: "Strings",
-        level: "Hard",
+        level: "Easy",
         code: `
 #include <stdio.h>
 
@@ -2195,7 +2204,7 @@ int main() {
       },
       {
         topic: "Operators",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -2212,7 +2221,7 @@ int main() {
       },
       {
         topic: "Arrays",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -2237,7 +2246,7 @@ int main() {
       },
       {
         topic: "Functions",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -2261,7 +2270,7 @@ int main() {
       },
       {
         topic: "Strings",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -2298,7 +2307,7 @@ int main() {
       },
       {
         topic: "Loops",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -2318,7 +2327,7 @@ int main() {
       },
       {
         topic: "Strings",
-        level: "Hard",
+        level: "Easy",
         code: `
 #include <stdio.h>
 
@@ -2336,7 +2345,7 @@ int main() {
       },
       {
         topic: "Pointers",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -2372,7 +2381,7 @@ int main() {
       },
       {
         topic: "Data Types",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -2388,7 +2397,7 @@ int main() {
       },
       {
         topic: "Strings",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -2407,7 +2416,7 @@ int main() {
       },
       {
         topic: "Arrays",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -2427,7 +2436,7 @@ int main() {
       },
       {
         topic: "Pointers",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -2470,7 +2479,7 @@ int main() {
       },
       {
         topic: "If-Else",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -2488,7 +2497,7 @@ int main() {
       },
       {
         topic: "If-Else",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -2505,7 +2514,7 @@ int main() {
       },
       {
         topic: "Functions",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -2526,7 +2535,7 @@ int main() {
       },
       {
         topic: "Strings",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -2563,7 +2572,7 @@ int main() {
       },
       {
         topic: "Operators",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -2581,7 +2590,7 @@ int main() {
       },
       {
         topic: "Pointers",
-        level: "Hard",
+        level: "Easy",
         code: `
 #include <stdio.h>
 
@@ -2598,7 +2607,7 @@ int main() {
       },
       {
         topic: "Arrays",
-        level: "Hard",
+        level: "Easy",
         code: `
 #include <stdio.h>
 
@@ -2618,7 +2627,7 @@ int main() {
       },
       {
         topic: "Arrays",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -2638,7 +2647,7 @@ int main() {
       },
       {
         topic: "Data Types",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -2654,7 +2663,7 @@ int main() {
       },
       {
         topic: "If-Else",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -2676,7 +2685,7 @@ int main() {
       },
       {
         topic: "Arrays",
-        level: "Hard",
+        level: "Easy",
         code: `
 #include <stdio.h>
 
@@ -2696,7 +2705,7 @@ int main() {
       },
       {
         topic: "Functions",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -2720,7 +2729,7 @@ int main() {
       },
       {
         topic: "Strings",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -2739,7 +2748,7 @@ int main() {
       },
       {
         topic: "Loops",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -2758,7 +2767,7 @@ int main() {
       },
       {
         topic: "Loops",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -2777,7 +2786,7 @@ int main() {
       },
       {
         topic: "Loops",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -2797,7 +2806,7 @@ int main() {
       },
       {
         topic: "Arrays",
-        level: "Hard",
+        level: "Easy",
         code: `
 #include <stdio.h>
 
@@ -2817,7 +2826,7 @@ int main() {
       },
       {
         topic: "Arrays",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -2853,7 +2862,7 @@ int main() {
       },
       {
         topic: "Functions",
-        level: "Hard",
+        level: "Easy",
         code: `
 #include <stdio.h>
 
@@ -2877,7 +2886,7 @@ int main() {
       },
       {
         topic: "If-Else",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -2897,7 +2906,7 @@ int main() {
       },
       {
         topic: "If-Else",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -2918,7 +2927,7 @@ int main() {
       },
       {
         topic: "Data Types",
-        level: "Hard",
+        level: "Easy",
         code: `
 #include <stdio.h>
 
@@ -2936,7 +2945,7 @@ int main() {
       },
       {
         topic: "Arrays",
-        level: "Hard",
+        level: "Easy",
         code: `
 #include <stdio.h>
 
@@ -2956,7 +2965,7 @@ int main() {
       },
       {
         topic: "Functions",
-        level: "Hard",
+        level: "Easy",
         code: `
 #include <stdio.h>
 
@@ -2978,7 +2987,7 @@ int main() {
       },
       {
         topic: "If-Else",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -2998,7 +3007,7 @@ int main() {
       },
       {
         topic: "Arrays",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -3015,7 +3024,7 @@ int main() {
       },
       {
         topic: "Data Types",
-        level: "Hard",
+        level: "Easy",
         code: `
 #include <stdio.h>
 
@@ -3033,7 +3042,7 @@ int main() {
       },
       {
         topic: "Data Types",
-        level: "Hard",
+        level: "Easy",
         code: `
 #include <stdio.h>
 
@@ -3050,7 +3059,7 @@ int main() {
       },
       {
         topic: "Functions",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -3070,7 +3079,7 @@ int main() {
       },
       {
         topic: "Operators",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -3088,7 +3097,7 @@ int main() {
       },
       {
         topic: "Pointers",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -3107,7 +3116,7 @@ int main() {
       },
       {
         topic: "Data Types",
-        level: "Hard",
+        level: "Medium",
         code: `
 #include <stdio.h>
 
@@ -3125,7 +3134,7 @@ int main() {
 
     // Code ko video jaise colors deta hai
     function highlight(code) {
-      const pattern = /(#\s*(?:include|define))|(<[\w.]+>)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|\b(int|char|float|double|void|return|for|while|do|if|else|sizeof|long|short|unsigned|signed|const|static|struct|break|continue|switch|case|default)\b|\b([A-Za-z_]\w*)(?=\s*\()|\b(\d+(?:\.\d+)?)\b/g;
+      const pattern = /(#\s*(?:include|define))|(<[\w.]+>)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|\b(int|char|float|double|void|return|for|while|do|if|else|sizeof|long|short|unsigned|signed|const|static|struct|break|continue|switch|case|default)\b|\b([A-Za-z_]\w*)(?=\s*\()|\b(0[xX][0-9a-fA-F]+|\d+(?:\.\d+)?)(?:LL)?\b/g;
       let html = "";
       let last = 0;
       let m;
@@ -3178,6 +3187,15 @@ int main() {
       saved = {};
     }
 
+    // sizeof('A') wale question ka code badla: purana answer bachao
+    (function () {
+      const i = questions.findIndex(function (q) { return q.code.includes("sizeof('A')"); });
+      if (i < 0) return;
+      const q = questions[i];
+      const oldKey = makeKey({ code: q.code.replace("(int)sizeof", "sizeof"), options: q.options });
+      if (oldKey in saved && !(keys[i] in saved)) saved[keys[i]] = saved[oldKey];
+    })();
+
     function saveProgress() {
       try {
         localStorage.setItem("cquiz-progress", JSON.stringify(saved));
@@ -3212,6 +3230,9 @@ int main() {
     function applyFilter() {
       const t = document.getElementById("topicSel").value;
       const l = document.getElementById("levelSel").value;
+      try {
+        localStorage.setItem("cquiz-filters", JSON.stringify([t, l]));
+      } catch (e) { }
       list = [];
       for (let i = 0; i < questions.length; i++) {
         const q = questions[i];
@@ -3248,6 +3269,7 @@ int main() {
 
     function showQuestion() {
       document.getElementById("restartBtn").style.display = "none";
+      document.getElementById("reviewBtn").style.display = "none";
 
       // Is topic + level ka koi question nahi hai
       if (list.length === 0) {
@@ -3311,6 +3333,7 @@ int main() {
     function showAnswer(i) {
       const q = questions[list[pos]];
       const box = document.getElementById("options");
+      for (const b of box.children) b.disabled = true;
       const btn = box.children[i];
       const right = box.children[q.answer];
 
@@ -3357,7 +3380,15 @@ int main() {
         "  (attempted " + getAttempted() + ")";
       document.getElementById("navRow").style.display = "none";
       document.getElementById("restartBtn").style.display = "inline";
+      document.getElementById("reviewBtn").style.display = "inline";
       updateScore();
+      window.scrollTo(0, 0);
+    }
+
+    // Finish ke baad answers dobara dekhne ke liye (kuch delete nahi hota)
+    function reviewAnswers() {
+      pos = 0;
+      showQuestion();
       window.scrollTo(0, 0);
     }
 
@@ -3374,6 +3405,7 @@ int main() {
 
     // Play again: sirf abhi wale topic/level ke answers mitao
     function restart() {
+      if (!confirm("Delete your answers for these questions and play again?")) return;
       for (const idx of list) {
         delete saved[keys[idx]];
       }
@@ -3382,7 +3414,19 @@ int main() {
       showQuestion();
     }
 
+    // Pichhli baar wala topic/level wapas lagao
+    function restoreFilters() {
+      try {
+        const f = JSON.parse(localStorage.getItem("cquiz-filters"));
+        ["topicSel", "levelSel"].forEach(function (id, n) {
+          const sel = document.getElementById(id);
+          if (Array.from(sel.options).some(function (o) { return o.value === f[n]; })) sel.value = f[n];
+        });
+      } catch (e) { }
+    }
+
     fillTopics();
+    restoreFilters();
     applyFilter();
   </script>
   <!-- Visitor counter (GoatCounter): ashishcodes143.goatcounter.com pe visitors dekho -->
