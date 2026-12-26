@@ -1,7 +1,13 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Daily C Questions</title>
+  <meta charset="UTF-8">
+  <title>Daily C Questions - C Programming Output Quiz</title>
+  <meta name="description" content="Daily C Questions: practice C programming output questions with answers and explanations. Loops, pointers, arrays, strings, operators and more.">
+  <link rel="canonical" href="https://ashishcodes143.github.io/c-quiz/">
+  <meta property="og:title" content="Daily C Questions">
+  <meta property="og:description" content="Practice C output questions with answers and explanations.">
+  <meta property="og:url" content="https://ashishcodes143.github.io/c-quiz/">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
     body {
@@ -698,6 +704,7 @@ int main() {
       {
         topic: "Input/Output",
         level: "Easy",
+        heading: "If the user enters 7, what is the output?",
         code: `
 #include <stdio.h>
 
@@ -708,9 +715,9 @@ int main() {
     return 0;
 }
 `,
-        options: ["Prints a number", "Compile Error", "Crashes", "Prints 0"],
+        options: ["7", "0", "Compile Error", "Garbage value"],
         answer: 0,
-        explanation: "scanf reads a number typed by the user and stores it in a. Then printf prints that same number."
+        explanation: "scanf reads the typed number 7 and stores it in a. &a gives scanf the address of a. Then printf prints 7."
       },
       {
         topic: "If-Else",
@@ -1082,8 +1089,8 @@ int main() {
 
 int main() {
     char s[] = "Hi";
-    printf("%d ", sizeof(s));
-    printf("%d", strlen(s));
+    printf("%zu ", sizeof(s));
+    printf("%zu", strlen(s));
     return 0;
 }
 `,
@@ -1750,7 +1757,7 @@ int main() {
 int main() {
     int a[] = {1, 2, 3, 4, 5};
     int *p = a, *q = a + 4;
-    printf("%ld", q - p);
+    printf("%td", q - p);
     return 0;
 }
 `,
@@ -3205,7 +3212,8 @@ int main() {
           list.push(i);
         }
       }
-      pos = 0;
+      // Pehle bina answer wale question se shuru karo (sab ho gaye to Question 1)
+      pos = Math.max(0, list.findIndex(function (idx) { return getAnswer(idx) === null; }));
       showQuestion();
     }
 
